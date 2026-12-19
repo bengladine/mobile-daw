@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0f11">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Overdub">
+  <meta name="description" content="A simple multitrack recorder for your phone.">
+  <title>Overdub</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Projects -->
+    <section id="screen-projects" class="screen">
+      <header class="bar bar-large">
+        <h1>Projects</h1>
+      </header>
+      <div class="projects" id="projectList"></div>
+      <div class="projects-footer">
+        <button class="btn btn-primary btn-block" id="newProject">New project</button>
+      </div>
+    </section>
+
+    <!-- Editor -->
+    <section id="screen-editor" class="screen" hidden>
+      <header class="bar">
+        <button class="icon-btn" id="backBtn" aria-label="Projects" data-icon="back"></button>
+        <button class="title-btn" id="projectName">Untitled</button>
+        <div class="bar-actions">
+          <button class="icon-btn" id="undoBtn" aria-label="Undo" data-icon="undo"></button>
+          <button class="icon-btn" id="redoBtn" aria-label="Redo" data-icon="redo"></button>
+          <button class="icon-btn" id="moreBtn" aria-label="Settings" data-icon="more"></button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <div class="timeline" id="timeline">
+          <div class="ruler-row">
+            <div class="corner">
+              <button class="mini-btn" id="zoomOut" aria-label="Zoom out" data-icon="minus"></button>
+              <button class="mini-btn" id="zoomIn" aria-label="Zoom in" data-icon="plus"></button>
+            </div>
+            <canvas id="ruler"></canvas>
+          </div>
+          <div class="tracks-scroll" id="tracksScroll">
+            <div class="tracks-inner">
+              <div class="headers" id="headers"></div>
+              <canvas id="lanes"></canvas>
+            </div>
+            <div class="add-row">
+              <button class="btn btn-ghost" id="addTrack"><span data-icon="plus"></span>New track</button>
+              <button class="btn btn-ghost" id="importBtn"><span data-icon="import"></span>Import audio</button>
+            </div>
+          </div>
+          <div class="playhead" id="playhead"></div>
+          <div class="empty-hint" id="emptyHint">
+            <p>Tap record to capture your first take.</p>
+            <p class="sub">Add more tracks to layer your voice. Headphones help keep takes clean.</p>
+          </div>
+        </div>
+
+        <div class="mixer" id="mixer" hidden></div>
+
+        <div class="clip-bar" id="clipBar" hidden>
+          <button data-clip="split"><span data-icon="split"></span>Split</button>
+          <button data-clip="duplicate"><span data-icon="copy"></span>Duplicate</button>
+          <button data-clip="delete" class="danger"><span data-icon="trash"></span>Delete</button>
+        </div>
+      </div>
+
+      <footer class="transport">
+        <div class="transport-info">
+          <span class="time-main" id="timeMain">0:00.0</span>
+          <button class="tempo-btn" id="tempoBtn"><span id="timeSub">1.1</span><span class="sep"></span><span id="tempoLabel">100 BPM</span></button>
+        </div>
+        <div class="transport-buttons">
+          <button class="t-btn" id="metroBtn" aria-label="Metronome" data-icon="metronome"></button>
+          <button class="t-btn" id="startBtn" aria-label="Go to start" data-icon="tostart"></button>
+          <button class="t-btn t-play" id="playBtn" aria-label="Play" data-icon="play"></button>
+          <button class="t-rec" id="recBtn" aria-label="Record"><span></span></button>
+          <button class="t-btn" id="mixBtn" aria-label="Mixer" data-icon="sliders"></button>
+        </div>
+      </footer>
+    </section>
+
+    <div class="loading" id="loading" hidden><div class="spinner"></div><span id="loadingText">Loading</span></div>
+    <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+    <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <input type="file" id="fileInput" accept="audio/*" hidden>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
